@@ -594,7 +594,7 @@
         <div class="webinfo-item">
           <div>最后活动时间：</div>
           
-            <div id="last-update" style="display: none;">Sun Dec 27 2026 12:58:36 GMT+0800 (中国标准时间)</div>
+            <div id="last-update" style="display: none;">Sun Dec 27 2026 13:01:59 GMT+0800 (中国标准时间)</div>
             <div id="last-update-show">2026-12-27 日</div>
           
         </div>
@@ -1302,9 +1302,10 @@
     }
 
     // 兜底：滚动 / 窗口变化 / 加载后延时各查一次，避免 IO 不触发导致评论永远不出来
+    // 只要有滚动（用户在读文章），就直接开始加载，边读边下载
     window.addEventListener('scroll', function () {
-      if (nearEnough()) start();
-    }, { passive: true });
+      start();
+    }, { passive: true, once: true });
     window.addEventListener('resize', function () {
       if (nearEnough()) start();
     }, { passive: true });

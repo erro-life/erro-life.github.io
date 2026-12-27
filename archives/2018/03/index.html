@@ -593,7 +593,7 @@
         <div class="webinfo-item">
           <div>最后活动时间：</div>
           
-            <div id="last-update" style="display: none;">Sun Dec 27 2026 12:58:36 GMT+0800 (中国标准时间)</div>
+            <div id="last-update" style="display: none;">Sun Dec 27 2026 13:01:59 GMT+0800 (中国标准时间)</div>
             <div id="last-update-show">2026-12-27 日</div>
           
         </div>
@@ -684,49 +684,6 @@
   
     
     <h2 class="article-title" >
-      <a href="/posts/8c35cb86.html">
-        四月天—环（fu）线（bai）穿越之天姥山
-      </a>
-    </h2>
-  
-  <div class='md'>
-    
-      备份：四月天户外 作者：努力努力
-    
-  </div>
-  
-    <div class='meta-v3' line_style='solid'>
-      <div>
-        <time>2018-03-28</time>
-        
-          <span class="dot"></span>
-          <a class="category-link" href="/categories/%E5%9B%9B%E6%9C%88%E5%A4%A9/">四月天</a><span class="sep"></span><a class="category-link" href="/categories/%E5%9B%9B%E6%9C%88%E5%A4%A9/%E6%88%B7%E5%A4%96/">户外</a>
-        
-      </div>
-      
-        <div>
-            <a class='readmore' href='/posts/8c35cb86.html'>
-            阅读全文
-          </a>
-        </div>
-      
-    </div>
-  
-
-</div>
-
-          </div>
-        
-      
-        
-          <div class='post-wrapper'>
-            <div class="post post-v3 white-box reveal shadow floatable">
-  
-  
-  
-  
-    
-    <h2 class="article-title" >
       <a href="/posts/1210cb11.html">
         四月天--天姥山环线穿越
       </a>
@@ -749,6 +706,49 @@
       
         <div>
             <a class='readmore' href='/posts/1210cb11.html'>
+            阅读全文
+          </a>
+        </div>
+      
+    </div>
+  
+
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            <div class="post post-v3 white-box reveal shadow floatable">
+  
+  
+  
+  
+    
+    <h2 class="article-title" >
+      <a href="/posts/8c35cb86.html">
+        四月天—环（fu）线（bai）穿越之天姥山
+      </a>
+    </h2>
+  
+  <div class='md'>
+    
+      备份：四月天户外 作者：努力努力
+    
+  </div>
+  
+    <div class='meta-v3' line_style='solid'>
+      <div>
+        <time>2018-03-28</time>
+        
+          <span class="dot"></span>
+          <a class="category-link" href="/categories/%E5%9B%9B%E6%9C%88%E5%A4%A9/">四月天</a><span class="sep"></span><a class="category-link" href="/categories/%E5%9B%9B%E6%9C%88%E5%A4%A9/%E6%88%B7%E5%A4%96/">户外</a>
+        
+      </div>
+      
+        <div>
+            <a class='readmore' href='/posts/8c35cb86.html'>
             阅读全文
           </a>
         </div>
@@ -987,9 +987,10 @@
     }
 
     // 兜底：滚动 / 窗口变化 / 加载后延时各查一次，避免 IO 不触发导致评论永远不出来
+    // 只要有滚动（用户在读文章），就直接开始加载，边读边下载
     window.addEventListener('scroll', function () {
-      if (nearEnough()) start();
-    }, { passive: true });
+      start();
+    }, { passive: true, once: true });
     window.addEventListener('resize', function () {
       if (nearEnough()) start();
     }, { passive: true });
