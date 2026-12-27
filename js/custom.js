@@ -102,4 +102,11 @@
   } else {
     init();
   }
+
+  // Service Worker：预缓存静态资源，二次访问基本不再走网络
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () { /* 不支持就忽略 */ });
+    });
+  }
 })();
