@@ -18,7 +18,7 @@
   
   <title>清水溪夏季溯溪游记 - ErroLife</title>
   
-    <meta name="keywords" content="户外徒步,轻装,四月天,溯溪">
+    <meta name="keywords" content="户外徒步,四月天,轻装,溯溪">
   
 
   
@@ -538,7 +538,7 @@
         <div class="webinfo-item">
           <div>最后活动时间：</div>
           
-            <div id="last-update" style="display: none;">Sun Dec 27 2026 12:50:43 GMT+0800 (中国标准时间)</div>
+            <div id="last-update" style="display: none;">Sun Dec 27 2026 12:58:36 GMT+0800 (中国标准时间)</div>
             <div id="last-update-show">2026-12-27 日</div>
           
         </div>
@@ -783,7 +783,7 @@
         
           
   
-  <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E6%88%B7%E5%A4%96%E5%BE%92%E6%AD%A5/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>户外徒步</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E8%BD%BB%E8%A3%85/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>轻装</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E5%9B%9B%E6%9C%88%E5%A4%A9/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>四月天</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E6%BA%AF%E6%BA%AA/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>溯溪</p></a></div>
+  <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E6%88%B7%E5%A4%96%E5%BE%92%E6%AD%A5/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>户外徒步</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E5%9B%9B%E6%9C%88%E5%A4%A9/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>四月天</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E8%BD%BB%E8%A3%85/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>轻装</p></a></div> <div class="new-meta-item meta-tags"><a class="tag" href="/tags/%E6%BA%AF%E6%BA%AA/" rel="nofollow"><i class="fas fa-hashtag fa-fw" aria-hidden="true"></i><p>溯溪</p></a></div>
 
 
         
@@ -1126,14 +1126,38 @@
     loadSeq(LIBS.slice(), boot);
   }
 
+  function nearEnough() {
+    var el = document.getElementById('valine_container');
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var h = window.innerHeight || document.documentElement.clientHeight || 0;
+    return r.top < h + 800;
+  }
+
   function watch() {
     var el = document.getElementById('valine_container');
     if (!el) return false;
-    if (!('IntersectionObserver' in window)) { start(); return true; }
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { io.disconnect(); start(); }
-    }, { rootMargin: '800px 0px' });
-    io.observe(el);
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting || nearEnough()) { io.disconnect(); start(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(el);
+    }
+
+    // 兜底：滚动 / 窗口变化 / 加载后延时各查一次，避免 IO 不触发导致评论永远不出来
+    window.addEventListener('scroll', function () {
+      if (nearEnough()) start();
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (nearEnough()) start();
+    }, { passive: true });
+    function delayedCheck() {
+      if (nearEnough()) start();
+      else setTimeout(function () { if (nearEnough()) start(); }, 1500);
+    }
+    if (document.readyState === 'complete') delayedCheck();
+    else window.addEventListener('load', delayedCheck);
     return true;
   }
 

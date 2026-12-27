@@ -594,7 +594,7 @@
         <div class="webinfo-item">
           <div>最后活动时间：</div>
           
-            <div id="last-update" style="display: none;">Sun Dec 27 2026 12:50:44 GMT+0800 (中国标准时间)</div>
+            <div id="last-update" style="display: none;">Sun Dec 27 2026 12:58:36 GMT+0800 (中国标准时间)</div>
             <div id="last-update-show">2026-12-27 日</div>
           
         </div>
@@ -1015,14 +1015,38 @@
     loadSeq(LIBS.slice(), boot);
   }
 
+  function nearEnough() {
+    var el = document.getElementById('valine_container');
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var h = window.innerHeight || document.documentElement.clientHeight || 0;
+    return r.top < h + 800;
+  }
+
   function watch() {
     var el = document.getElementById('valine_container');
     if (!el) return false;
-    if (!('IntersectionObserver' in window)) { start(); return true; }
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { io.disconnect(); start(); }
-    }, { rootMargin: '800px 0px' });
-    io.observe(el);
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting || nearEnough()) { io.disconnect(); start(); }
+      }, { rootMargin: '800px 0px' });
+      io.observe(el);
+    }
+
+    // 兜底：滚动 / 窗口变化 / 加载后延时各查一次，避免 IO 不触发导致评论永远不出来
+    window.addEventListener('scroll', function () {
+      if (nearEnough()) start();
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (nearEnough()) start();
+    }, { passive: true });
+    function delayedCheck() {
+      if (nearEnough()) start();
+      else setTimeout(function () { if (nearEnough()) start(); }, 1500);
+    }
+    if (document.readyState === 'complete') delayedCheck();
+    else window.addEventListener('load', delayedCheck);
     return true;
   }
 
